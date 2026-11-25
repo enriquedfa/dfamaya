@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Watch Faces · dfamaya for Wear OS</title>
-  <meta name="description" content="Wear OS watch faces by dfamaya: WatchSky, Spiralis and Concentric+. Built in Watch Face Format, with no ads, no accounts and no data collection." />
+  <meta name="description" content="Wear OS watch faces by dfamaya: WatchSky, Spiralis, Concentric+ and Termina Discs. Built in Watch Face Format, with no ads, no accounts and no data collection." />
   <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Watch Faces · dfamaya for Wear OS" />
-  <meta property="og:description" content="WatchSky, Spiralis and Concentric+: Wear OS watch faces with no ads, no accounts and no tracking." />
+  <meta property="og:description" content="WatchSky, Spiralis, Concentric+ and Termina Discs: Wear OS watch faces with no ads, no accounts and no tracking." />
   <meta property="og:url" content="https://enriquedfa.github.io/dfamaya/watchfaces/" />
   <meta property="og:image" content="https://enriquedfa.github.io/dfamaya/concentric/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -20,13 +20,16 @@
   <!-- The watch faces' own type: WatchSky's clock digits, Spiralis's system font -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100;300&text=0123456789%3A&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@600&display=swap" />
   <link rel="stylesheet" href="../style.css?v=8" />
   <link rel="stylesheet" href="../watchsky/watchsky.css" />
   <link rel="stylesheet" href="../spiralis/spiralis.css?v=2" />
   <link rel="stylesheet" href="../concentric/concentric.css?v=6" />
+  <link rel="stylesheet" href="../termina/termina.css?v=1" />
   <script src="../watchsky/watchsky.js" defer></script>
   <script src="../spiralis/spiralis.js?v=2" defer></script>
   <script src="../concentric/concentric.js?v=8" defer></script>
+  <script src="../termina/termina.js?v=1" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -62,7 +65,7 @@
       <div class="wrap hero-exit">
         <h1 class="rise" style="--d:0">Watch faces for Wear&nbsp;OS</h1>
         <p class="lede rise" style="--d:1">
-          Three faces. No ads, no accounts, nothing collected.
+          Four faces. No ads, no accounts, nothing collected.
         </p>
       </div>
     </section>
@@ -180,6 +183,43 @@
             </div>
           </a>
         </article>
+        <article class="app-card app-card-feature rise lift" style="--d:5">
+          <div class="app-copy">
+            <div class="app-title">
+              <img class="tm-mark" src="../termina/img/icon.webp" alt="" width="48" height="48" />
+              <div>
+                <h2>Termina Discs</h2>
+                <p class="app-kind">Watch face · alpha</p>
+              </div>
+            </div>
+            <p>
+              Nothing points: the discs turn beneath one fixed marker.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="../termina/">
+                Try it live
+                <svg class="icon nudge-x" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </a>
+              <a class="btn btn-ghost" href="https://groups.google.com/g/termina-watch" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gplay"></use></svg>
+                Join the alpha
+              </a>
+            </div>
+          </div>
+
+          <a class="app-visual" href="../termina/" tabindex="-1" aria-hidden="true" data-tm-glow>
+            <div class="watch tm-watch">
+              <div class="watch-strap top"></div>
+              <div class="watch-strap bottom"></div>
+              <span class="watch-crown"></span>
+              <div class="watch-case">
+                <div class="dial" data-tm-face data-tm-theme="1">
+                  <img class="tm-fallback" src="../termina/img/face_termina.webp" alt="" width="454" height="454" />
+                </div>
+              </div>
+            </div>
+          </a>
+        </article>
       </div>
     </section>
 
@@ -208,6 +248,7 @@
         <a href="../concentric/">Concentric+</a>
         <a href="../watchsky/">WatchSky</a>
         <a href="../spiralis/">Spiralis</a>
+        <a href="../termina/">Termina Discs</a>
         <a href="privacy.html">Privacy policy</a>
         <a href="support.html">Support</a>
         <a href="../">More apps</a>

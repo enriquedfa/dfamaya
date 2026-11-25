@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Termina Discs · Nothing points, the discs turn</title>
+  <meta name="description" content="Termina Discs is a Wear OS watch face where nothing points: the minute ring and the hour plate turn beneath one fixed marker at 12. Thirteen themes, seconds on flip cards or on the ring, four complications and a low-power always-on mode. In closed alpha on Google Play, for Wear OS 6 and newer." />
+  <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="img/icon-180.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Termina Discs · Nothing points, the discs turn" />
+  <meta property="og:description" content="A Wear OS watch face where the minute ring and the hour plate turn beneath one fixed marker." />
+  <meta property="og:url" content="https://enriquedfa.github.io/dfamaya/termina/" />
+  <meta property="og:image" content="https://enriquedfa.github.io/dfamaya/termina/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap" />
+  <!-- The watch face's own type -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@600&display=swap" />
+  <link rel="stylesheet" href="../style.css?v=8" />
+  <link rel="stylesheet" href="termina.css?v=1" />
+  <script src="termina.js?v=1" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-gplay" viewBox="0 0 24 24"><path d="M6.5 3.6c-.6-.4-1.5 0-1.5.8v15.2c0 .8.9 1.2 1.5.8l12.3-7.6a1 1 0 0 0 0-1.7z"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M11,16.18V5q0-0.43 0.29-0.71T12,4t0.71,0.29T13,5V16.18l4.9-4.9q0.3-0.3 0.7-0.29t0.7,0.31q0.28,0.3 0.29,0.7T19.3,12.7l-6.6,6.6q-0.15,0.15-0.33,0.21T12,19.58t-0.38-0.06T11.3,19.3L4.7,12.7q-0.28-0.28-0.28-0.69T4.7,11.3Q5,11 5.41,11t0.71,0.3L11,16.18Z"/></symbol>
+    <symbol id="i-play" viewBox="0 -960 960 960"><path d="M320,-200v-560l440,280 -440,280Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 -960 960 960"><path d="M560,-200v-560h160v560H560Zm-320,0v-560h160v560H240Z"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap bar">
+      <div class="crumbs">
+        <a class="parent" href="../">dfamaya</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a class="logo long-name" href="./" aria-label="Termina Discs" aria-current="page">
+          <img class="logo-mark" src="img/icon.webp" alt="" width="28" height="28" />
+          <span class="logo-text">Termina Discs</span>
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="../watchfaces/privacy.html">Privacy</a>
+        <a href="../watchfaces/support.html">Support</a>
+      </nav>
+      <a class="btn btn-sm btn-primary head-cta" href="https://groups.google.com/g/termina-watch" target="_blank" rel="noopener noreferrer" aria-label="Join the Termina Discs alpha">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gplay"></use></svg>
+        <span class="short">Join</span><span class="long">Join the alpha</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero + the settings. The watch stays pinned while the settings scroll. -->
+    <section class="pg-hero" data-tm-page>
+      <div class="wrap pg-grid">
+        <div class="pg-intro hero-exit">
+          <p class="app-badge rise" style="--d:0">
+            <img src="img/icon.webp" alt="" width="26" height="26" />
+            Termina Discs for Wear OS
+          </p>
+          <h1 class="rise" style="--d:1">Nothing points. <span class="hl">The discs turn.</span></h1>
+          <p class="lede rise" style="--d:2">
+            The minute ring and the hour plate turn beneath one fixed marker at 12. Read the time straight down from the top.
+          </p>
+          <div class="btn-row stack-sm rise" style="--d:3">
+            <a class="btn btn-primary" href="https://groups.google.com/g/termina-watch" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gplay"></use></svg>
+              Join the alpha
+            </a>
+            <a class="btn btn-ghost" href="#try">
+              Try it here
+              <svg class="icon nudge-y" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+            </a>
+          </div>
+          <p class="fine rise" style="--d:4">In closed alpha on Google&nbsp;Play. For Wear OS 6 and newer. No ads, no accounts, no tracking.</p>
+        </div>
+
+        <div class="pg-visual" data-tilt>
+          <div class="pg-stage rise" style="--d:2">
+            <div class="watch" role="img" aria-label="The Termina Discs watch face">
+              <div class="watch-strap top"></div>
+              <div class="watch-strap bottom"></div>
+              <span class="watch-crown"></span>
+              <div class="watch-case">
+                <div class="dial" data-tm-face data-tm-theme="1">
+                  <img class="tm-fallback" src="img/face_termina.webp" alt="" width="454" height="454" />
+                </div>
+              </div>
+            </div>
+
+            <div class="pg-scrub">
+              <button type="button" class="btn btn-ghost btn-md btn-icon pg-play" data-tm-play aria-pressed="false" aria-label="Play an hour">
+                <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"></use></svg>
+                <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"></use></svg>
+              </button>
+              <input class="pg-range" type="range" min="0" max="1439" step="1" value="608" aria-label="Time of day" data-tm-range />
+              <button type="button" class="btn btn-ghost btn-md pg-now" data-tm-now aria-pressed="true">Now</button>
+            </div>
+            <p class="pg-caption" data-tm-caption><strong data-k="hour">The discs</strong> · <span data-k="time">now</span></p>
+          </div>
+        </div>
+
+        <div class="pg-panel" id="try">
+          <div class="section-head">
+            <p class="eyebrow">Make it yours</p>
+            <h2>The watch's settings, to try here first</h2>
+            <p class="lede">
+              On the watch, long-press Termina Discs and tap
+              <strong>Edit</strong>. Try the same options here.
+            </p>
+          </div>
+
+          <div class="pg-groups">
+            <div class="pg-group reveal">
+              <div class="pg-group-head"><h3>Reading the time</h3></div>
+              <p>
+                The hour and the five minutes under the marker light up. Every step clicks into place. Drag the slider, play an hour, or jump to a time:
+              </p>
+              <div class="pg-moments">
+                <button type="button" class="btn btn-ghost btn-sm" data-tm-moment="+1h">On the hour</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-tm-moment="3:00">3:00</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-tm-moment="10:08">10:08</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-tm-moment="21:40">21:40</button>
+              </div>
+            </div>
+
+            <div class="pg-group reveal">
+              <div class="pg-group-head"><h3 id="g-theme">Theme</h3><span class="pg-val" data-tm-value="theme" aria-hidden="true">Termina</span></div>
+              <p>
+                Thirteen, from quiet Graphite to bold Mask.
+              </p>
+              <div class="pg-chips tm-themes" role="radiogroup" aria-labelledby="g-theme">
+                <label class="pg-chip" title="Graphite"><input type="radio" name="tm-theme" value="0" aria-label="Graphite" /><span class="pg-chip-face tm-swatch"><img src="img/swatch_graphite.webp" alt="" width="44" height="44" /></span></label>
+                <label class="pg-chip" title="Termina"><input type="radio" name="tm-theme" value="1" aria-label="Termina" checked /><span class="pg-chip-face tm-swatch"><img src="img/swatch_termina.webp" alt="" width="44" height="44" /></span></label>
+                <label class="pg-chip" title="Midnight"><input type="radio" name="tm-theme" value="2" aria-label="Midnight" /><span class="pg-chip-face tm-swatch"><img src="img/swatch_midnight.webp" alt="" width="44" height="44" /></span></label>
+                <label class="pg-chip" title="Racing green"><input type="radio" name="tm-theme" value="3" aria-label="Racing green" /><span class="pg-chip-face tm-swatch"><img src="img/swatch_racing.webp" alt="" width="44" height="44" /></span></label>
+                <label class="pg-chip" title="Onyx"><input type="radio" name="tm-theme" value="4" aria-label="Onyx" /><span class="pg-chip-face tm-swatch"><img src="img/swatch_onyx.webp" alt="" width="44" height="44" /></span></label>
+                <label class="pg-chip" title="Black"><input type="radio" name="tm-theme" value="5" aria-label="Black" /><span class="pg-chip-face tm-swatch"><img src="img/swatch_black.webp" alt="" width="44" height="44" /></span></label>
+                <label class="pg-chip" title="Reef"><input type="radio" name="tm-theme" value="6" aria-label="Reef" /><span class="pg-chip-face tm-swatch"><img src="img/swatch_reef.webp" alt="" width="44" height="44" /></span></label>
+                <label class="pg-chip" title="Rock"><input type="radio" name="tm-theme" value="7" aria-label="Rock" /><span class="pg-chip-face tm-swatch"><img src="img/swatch_rock.webp" alt="" width="44" height="44" /></span></label>
+                <label class="pg-chip" title="Forest"><input type="radio" name="tm-theme" value="8" aria-label="Forest" /><span class="pg-chip-face tm-swatch"><img src="img/swatch_forest.webp" alt="" width="44" height="44" /></span></label>
+                <label class="pg-chip" title="Sand"><input type="radio" name="tm-theme" value="9" aria-label="Sand" /><span class="pg-chip-face tm-swatch"><img src="img/swatch_sand.webp" alt="" width="44" height="44" /></span></label>
+                <label class="pg-chip" title="Shadow"><input type="radio" name="tm-theme" value="10" aria-label="Shadow" /><span class="pg-chip-face tm-swatch"><img src="img/swatch_shadow.webp" alt="" width="44" height="44" /></span></label>
+                <label class="pg-chip" title="Deity"><input type="radio" name="tm-theme" value="11" aria-label="Deity" /><span class="pg-chip-face tm-swatch"><img src="img/swatch_deity.webp" alt="" width="44" height="44" /></span></label>
+                <label class="pg-chip" title="Mask"><input type="radio" name="tm-theme" value="12" aria-label="Mask" /><span class="pg-chip-face tm-swatch"><img src="img/swatch_mask.webp" alt="" width="44" height="44" /></span></label>
+              </div>
+            </div>
+
+            <div class="pg-group reveal" role="radiogroup" aria-labelledby="g-rings">
+              <div class="pg-group-head"><h3 id="g-rings">Seconds</h3><span class="pg-val" data-tm-value="rings" aria-hidden="true">Counter</span></div>
+              <p>
+                On flip cards under the hour, or on the ring, with the minutes moving to the cards.
+                <strong>Game time</strong> puts them on the ring too, but it rattles and jumps five seconds at a time, like a ratchet.
+              </p>
+              <div class="tm-picks">
+                <label class="tm-pick"><input type="radio" name="tm-rings" value="0" aria-label="Counter: seconds on cards under the hour" checked /><img src="img/opt_rings_counter.webp" alt="" width="80" height="80" loading="lazy" /><span>Counter</span></label>
+                <label class="tm-pick"><input type="radio" name="tm-rings" value="1" aria-label="Outer ring: seconds on the ring, minutes on the cards" /><img src="img/opt_rings_game.webp" alt="" width="80" height="80" loading="lazy" /><span>Outer ring</span></label>
+                <label class="tm-pick"><input type="radio" name="tm-rings" value="3" aria-label="Game time: the ring jumps five seconds at a time" /><img src="img/opt_rings_step.webp" alt="" width="80" height="80" loading="lazy" /><span>Game time</span></label>
+                <label class="tm-pick"><input type="radio" name="tm-rings" value="2" aria-label="Hidden: no seconds" /><img src="img/opt_rings_off.webp" alt="" width="80" height="80" loading="lazy" /><span>Hidden</span></label>
+              </div>
+            </div>
+
+            <div class="pg-group reveal">
+              <div class="pg-group-head"><h3>Always-on</h3></div>
+              <p>
+                Nearly black: the ring and the plate go dark, the marks and numerals stay.
+              </p>
+              <div class="pg-switches">
+                <label class="pg-switch"><input type="checkbox" name="tm-aod" /><span class="pg-switch-face"><span class="label">Preview always&#8209;on</span><span class="track"></span></span></label>
+                <label class="pg-switch"><input type="checkbox" name="tm-cxAod" checked /><span class="pg-switch-face"><span class="label">Complications in always&#8209;on</span><span class="track"></span></span></label>
+              </div>
+            </div>
+
+            <div class="pg-group reveal">
+              <div class="pg-group-head"><h3>Complications</h3></div>
+              <p>
+                Four slots: a gauge in the centre and three arcs at 10, 2 and 6, so 12 stays clear for the marker.
+                Ratings such as the UV index show as a dot on the scale. Here they hold the date, notifications, steps and this device’s battery.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Straight from the face file</p>
+          <h2>Thirteen themes</h2>
+          <p class="lede">
+            Rendered from the watch face itself.
+          </p>
+        </div>
+        <div class="gallery tm-gallery" tabindex="0" aria-label="Screenshots">
+          <figure><img src="img/face_graphite.webp" alt="Termina Discs in Graphite at 10:08, with the seconds on two cards under the hour" width="454" height="454" loading="lazy" /><figcaption><strong>Graphite</strong>The default</figcaption></figure>
+          <figure><img src="img/face_termina.webp" alt="Termina Discs in Termina, a teal plate inside a brown ring, at 10:08" width="454" height="454" loading="lazy" /><figcaption><strong>Termina</strong>Teal and brass</figcaption></figure>
+          <figure><img src="img/face_midnight.webp" alt="Termina Discs in Midnight at 21:40, with the moon in the window" width="454" height="454" loading="lazy" /><figcaption><strong>Midnight</strong>The moon in the window</figcaption></figure>
+          <figure><img src="img/face_aod.webp" alt="Termina Discs in always-on mode: black, with the numerals and complications in dim lines" width="454" height="454" loading="lazy" /><figcaption><strong>Always-on</strong>Nearly black</figcaption></figure>
+          <figure><img src="img/face_reef.webp" alt="Termina Discs in Reef, with the phone's battery as a gauge and the UV index as a dot on its scale" width="454" height="454" loading="lazy" /><figcaption><strong>Reef</strong>A gauge and a rating</figcaption></figure>
+          <figure><img src="img/face_mask.webp" alt="Termina Discs in Mask, purple and red, with the seconds on the ring" width="454" height="454" loading="lazy" /><figcaption><strong>Mask</strong>Seconds on the ring</figcaption></figure>
+          <figure><img src="img/face_sand.webp" alt="Termina Discs in Sand, with the seconds hidden" width="454" height="454" loading="lazy" /><figcaption><strong>Sand</strong>Seconds hidden</figcaption></figure>
+          <figure><img src="img/face_deity.webp" alt="Termina Discs in Deity, blue-grey with a teal centre gauge" width="454" height="454" loading="lazy" /><figcaption><strong>Deity</strong>Seconds hidden</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2>Like an old clock tower</h2>
+        </div>
+        <div class="pg-cards stagger">
+          <article class="card pg-card reveal lift">
+            <span class="num" aria-hidden="true">12</span>
+            <h3>One fixed marker</h3>
+            <p>
+              Nothing points. The marker at 12 never moves; the time turns to meet it.
+            </p>
+          </article>
+          <article class="card pg-card reveal lift">
+            <span class="num" aria-hidden="true">30°</span>
+            <h3>The plate steps once an hour</h3>
+            <p>
+              So the current hour always sits right under the marker, while the ring turns with the minutes.
+            </p>
+          </article>
+          <article class="card pg-card reveal lift">
+            <span class="num" aria-hidden="true">?</span>
+            <h3>A few surprises</h3>
+            <p>
+              On the Termina theme, keep an eye on the face at dawn at the end of each month, and under a full moon.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Join the alpha</p>
+          <h2>On your wrist before anyone else</h2>
+          <p class="lede">
+            Termina Discs is in closed alpha on Google Play, for Wear OS 6 and up.
+          </p>
+        </div>
+        <div class="pg-cards stagger">
+          <article class="card pg-card reveal lift">
+            <span class="num" aria-hidden="true">1</span>
+            <h3>Join the testers group</h3>
+            <p>
+              Join <a href="https://groups.google.com/g/termina-watch" target="_blank" rel="noopener noreferrer">termina-watch</a> on Google Groups with the Google account your watch uses.
+            </p>
+          </article>
+          <article class="card pg-card reveal lift">
+            <span class="num" aria-hidden="true">2</span>
+            <h3>Get it from Google Play</h3>
+            <p>
+              Then open Termina Discs on Google Play, signed in with that same account, and install it to your watch. The small phone app comes with it.
+            </p>
+          </article>
+          <article class="card pg-card reveal lift">
+            <span class="num" aria-hidden="true">3</span>
+            <h3>Set it as your face</h3>
+            <ol>
+              <li>Long-press your current watch face.</li>
+              <li>Swipe and tap <strong>Add watch face</strong> (+).</li>
+              <li>Pick <strong>Termina Discs</strong> from the list.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pg-more">
+      <div class="wrap wrap-prose">
+        <article class="prose reveal">
+          <h2>Privacy</h2>
+          <p>
+            The watch faces collect nothing. No accounts, ads or analytics.
+            <a href="../watchfaces/privacy.html">Read the privacy policy</a>.
+          </p>
+
+          <h2>Found something?</h2>
+          <p>
+            It’s an alpha, so tell me what you think: post in the
+            <a href="https://groups.google.com/g/termina-watch" target="_blank" rel="noopener noreferrer">testers group</a>, have a look at the
+            <a href="../watchfaces/support.html">support page</a>, or email
+            <a href="mailto:developerdfa@gmail.com">developerdfa@gmail.com</a>.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>&copy; <span data-year>2026</span> Enrique Amaya</span>
+      <nav aria-label="Footer">
+        <a href="./">Termina Discs</a>
+        <a href="../watchfaces/">All watch faces</a>
+        <a href="../watchfaces/privacy.html">Privacy policy</a>
+        <a href="../watchfaces/support.html">Support</a>
+        <a href="../">More apps</a>
+      </nav>
+    </div>
+  </footer>
+  <script>document.querySelectorAll('[data-year]').forEach(function (n) { n.textContent = new Date().getFullYear(); });</script>
+</body>
+</html>
