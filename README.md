@@ -590,9 +590,11 @@ constants read 1:1 against the generator:
   centres the font's line box (ascent 1.0 em, descent 0.2 em) in its height;
   a TextCircular centres it on its radius, so the baseline sits 0.4 em inside
   clockwise text and 0.4 em outside counter-clockwise text.
-- **The complications** are the face's defaults with made-up data: the date
-  (10), two notifications (2), steps through the day (6) and battery in the
-  centre, from the Battery API where the browser has it.
+- **The complications** show the three arc kinds with made-up data: steps
+  as a goal, a fill along the gauge (10); today's weather as a rating, a dot
+  on its low-to-high track with the ends labelled (2, `WX` in the script); the
+  date as short text (6); and battery in the centre, from the Battery API
+  where the browser has it.
 - **The surprises** on the Termina theme are not drawn or described: the page
   only hints at them, in the Play listing's words.
 

@@ -74,6 +74,8 @@
 
 /* Complications */
 .tm-arc-text { fill: var(--tm-ink); text-anchor: middle; white-space: pre; }
+.tm-arc-end { fill: var(--tm-sub); text-anchor: middle; }
+.tm-arc-fill { fill: none; stroke: var(--tm-accent); stroke-width: 6; stroke-linecap: round; }
 .tm-value { fill: var(--tm-ink); text-anchor: middle; }
 .tm-hub-track,
 .tm-hub-fill { fill: none; stroke-width: 6; stroke-linecap: round; }

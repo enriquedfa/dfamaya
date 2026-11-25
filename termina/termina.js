@@ -12,7 +12,8 @@
      current hour sits under the marker; the sun/moon window rides at its 6
    - the kite at 12, which never moves
    - the counter cards under the hour (seconds, or minutes while the ring has
-     the seconds), the centre gauge and the three arcs at 10, 2 and 6
+     the seconds), the centre gauge and the three arcs at 10, 2 and 6: steps
+     as a goal, the weather as a rating (a dot on its scale), the date
    - every step is the XML's ratchet: a 0.3 s cubic-bezier with overshoot.
      Game time's ring jumps five seconds at a time and rattles before it goes
    - the 13 themes (five roles each), always-on, complications in always-on
@@ -143,6 +144,10 @@
     battery: '<path d="M8 22q-.42 0-.71-.29T7 21V5q0-.42.29-.71T8 4h2V3q0-.42.29-.71T11 2h2q.42 0 .71.29T14 3v1h2q.42 0 .71.29T17 5v16q0 .42-.29.71T16 22H8Z"/>',
   };
 
+  // Today's made-up weather: coolest at 5:00, warmest at 17:00
+  const WX = { lo: 11, hi: 23 };
+  const tempAt = (mins) => Math.round(WX.lo + (WX.hi - WX.lo) * (0.5 - 0.5 * Math.cos((2 * Math.PI * (mins - 300)) / 1440)));
+
   let uid = 0;
 
   // ---------------------------------------------------------------------------
@@ -236,23 +241,45 @@
       el("circle", { cx: C, cy: C, r: HUB_S / 2, class: "tm-well tm-amb-hide" }, svg);
       el("circle", { cx: C, cy: C, r: HUB_S / 2 - 0.5, class: "tm-faint-stroke tm-slot", "stroke-width": 1 }, svg);
 
-      // ---- Complications: arcs at 10, 2 and 6, then the centre gauge
-      this.arcs = {};
-      for (const [key, midA] of [["left", 300], ["right", 60], ["bottom", 180]]) {
-        const cw = !(midA > 90 && midA < 270);
-        const lo = midA - 45 + 4, hi = midA + 45 - 4;
-        const size = 26;
-        // The line box centred on SHORT_R: the baseline sits 0.4 em inside it
-        // when the text runs clockwise, 0.4 em outside when it runs back.
-        const r = SHORT_R + (cw ? -1 : 1) * ((ASC - DESC) / 2) * size;
-        const pid = `${id}-arc-${key}`;
-        // Clockwise on the upper arcs, back the other way along the bottom
-        // one, so all three read upright
-        el("path", { id: pid, d: cw ? arcD(r, lo, hi) : arcD(r, hi, lo) }, defs);
-        const t = el("text", { class: "tm-arc-text tm-slot", "font-size": size }, svg);
-        const tp = el("textPath", { href: `#${pid}`, startOffset: "50%" }, t);
-        this.arcs[key] = tp;
+      // ---- Complications: arcs at 10, 2 and 6, then the centre gauge.
+      // Text along an arc: the line box centred on its radius, so the
+      // baseline sits 0.4 em inside it when the text runs clockwise, 0.4 em
+      // outside when it runs back (the bottom arc, so it reads upright).
+      let nPath = 0;
+      const curved = (parent, r, a0, a1, cw, size, cls) => {
+        const rb = r + (cw ? -1 : 1) * ((ASC - DESC) / 2) * size;
+        const pid = `${id}-tp${++nPath}`;
+        el("path", { id: pid, d: cw ? arcD(rb, a0, a1) : arcD(rb, a1, a0) }, defs);
+        const t = el("text", { class: cls, "font-size": size }, parent);
+        return el("textPath", { href: `#${pid}`, startOffset: "50%" }, t);
+      };
+      const GAUGE_R = 123, TEXT_R = 101;
+      // 10: steps as a goal, a fill along the outer line (reading order)
+      {
+        const g = el("g", { class: "tm-slot" }, svg);
+        const lo = 300 - 45, hi = 300 + 45;
+        el("path", { d: arcD(GAUGE_R, lo + 6, hi - 6), class: "tm-hub-track" }, g);
+        this.stepFill = el("path", { class: "tm-arc-fill" }, g);
+        this.stepArc = [lo + 6, hi - 6];
+        this.stepText = curved(g, TEXT_R, lo + 4, hi - 4, true, 24, "tm-arc-text");
       }
+      // 2: the weather as a rating: a dot on the whole track (its gap cut
+      // out of the track), today's low and high under its ends
+      {
+        const g = el("g", { class: "tm-slot" }, svg);
+        const lo = 60 - 45, hi = 60 + 45;
+        const m = el("mask", { id: `${id}-knock`, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: 450, height: 450 }, defs);
+        el("rect", { x: 0, y: 0, width: 450, height: 450, fill: "#fff" }, m);
+        this.knock = el("circle", { r: 9, fill: "#000" }, m);
+        el("path", { d: arcD(GAUGE_R, lo + 6, hi - 6), class: "tm-hub-track", mask: `url(#${id}-knock)` }, g);
+        this.wxDot = el("circle", { r: 6.5, class: "tm-accent-fill" }, g);
+        this.wxArc = [lo + 6, hi - 6];
+        this.wxMin = curved(g, TEXT_R + 2, lo + 8 - 9, lo + 8 + 9, true, 16, "tm-arc-end");
+        this.wxMax = curved(g, TEXT_R + 2, hi - 8 - 9, hi - 8 + 9, true, 16, "tm-arc-end");
+        this.wxText = curved(g, TEXT_R, lo + 20, hi - 20, true, 24, "tm-arc-text");
+      }
+      // 6: the date as short text
+      this.dateText = curved(svg, SHORT_R, 180 - 45 + 4, 180 + 45 - 4, false, 26, "tm-arc-text tm-slot");
       const hub = el("g", { class: "tm-slot" }, svg);
       const hr = (HUB_S - 2 - 12 - 1) / 2;
       el("path", { d: arcD(hr, 215, 505), class: "tm-hub-track" }, hub);
@@ -373,15 +400,25 @@
       this.cardDigits[0].textContent = Math.floor(counter / 10);
       this.cardDigits[1].textContent = counter % 10;
 
-      // ---- Complications (sample data: the date, two notifications, steps
-      // through the day, and this device's battery where the browser shares it)
-      const dk = `${d.getDay()}|${d.getDate()}|${s.steps}|${s.battery}`;
+      // ---- Complications (sample data: steps against a 10,000 goal, the
+      // weather through the day, the date, and this device's battery where
+      // the browser shares it)
+      const dk = `${d.getDay()}|${d.getDate()}|${s.steps}|${s.battery}|${s.temp}`;
       if (dk !== this.last.cx) {
         this.last.cx = dk;
         const wd = d.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
-        this.arcs.left.textContent = `${wd}  ${d.getDate()}`;
-        this.arcs.right.textContent = "2";
-        this.arcs.bottom.textContent = `Steps  ${s.steps}`;
+        this.dateText.textContent = `${wd}  ${d.getDate()}`;
+        this.stepText.textContent = String(s.steps);
+        const [s0, s1] = this.stepArc;
+        const st = Math.min(1, s.steps / 10000);
+        this.stepFill.setAttribute("d", st > 0 ? arcD(123, s0, s0 + (s1 - s0) * st) : "");
+        const [w0, w1] = this.wxArc;
+        const wt = (s.temp - WX.lo) / (WX.hi - WX.lo);
+        const [dx, dy] = pt(123, w0 + (w1 - w0) * wt);
+        for (const n of [this.knock, this.wxDot]) { n.setAttribute("cx", f2(dx)); n.setAttribute("cy", f2(dy)); }
+        this.wxText.textContent = `${s.temp}°`;
+        this.wxMin.textContent = WX.lo;
+        this.wxMax.textContent = WX.hi;
         this.hubText.textContent = `${s.battery}%`;
         const t = Math.max(0, Math.min(1, s.battery / 100));
         this.hubFill.setAttribute("d", t > 0 ? arcD(this.hubHr, 215, 215 + 290 * t) : "");
@@ -448,6 +485,7 @@
         cxAod: state.cxAod,
         battery: state.battery,
         steps,
+        temp: tempAt(mins),
         snap,
       });
       f.glow?.style.setProperty("--tm-glow", THEMES[own ? f.theme : state.theme][1]);
