@@ -38,7 +38,7 @@
       <header class="page-head">
         <p class="eyebrow">Capsule</p>
         <h1>Capsule privacy policy</h1>
-        <p class="updated">Effective date: 20 November 2026</p>
+        <p class="updated">Effective date: 3 December 2026</p>
       </header>
 
       <article class="prose">
@@ -71,12 +71,21 @@
           <li><strong>Tracking codes</strong> are removed from the links you open, unless you turn “Clean tracking from links” off in Settings.</li>
           <li><strong>Encrypted connections:</strong> Capsule asks for the secure (HTTPS) version of every site and warns you before opening a site that doesn’t have one.</li>
           <li><strong>Private tabs</strong> keep no history, and their cookies and site data are deleted when the last private tab closes.</li>
-          <li><strong>Your location, camera and microphone</strong> reach a site only if you allow that site, in Capsule’s own prompt. Capsule remembers your answer for that site only, and you can change it in Settings › Website settings. In a private tab you are asked each time.</li>
+          <li><strong>Your location, camera, microphone and notifications</strong> reach a site only if you allow that site, in Capsule’s own prompt. Capsule remembers your answer for that site only, and you can change it in Page info or Settings › Website settings. In a private tab you are asked each time for camera, microphone and location, and notifications are always denied quietly.</li>
         </ul>
         <p>
-          <strong>Pictures in Reader.</strong> Reader shows an article in Capsule’s own layout, so Capsule
-          downloads the article’s pictures itself, from the sites the page names. Each picture is first
-          checked against the block lists, and the request carries no cookies and no referrer.
+          <strong>Pictures in Reader, notification icons, and PDFs.</strong> Reader shows an article in
+          Capsule’s own layout, and allowed sites can attach an HTTPS icon to a notification, so Capsule
+          downloads those pictures itself, from the sites the page names. Each picture is first checked
+          against the block lists, and the request carries no cookies and no referrer. When a link leads to
+          a PDF, Capsule fetches it directly so it can open inside the tab; each hop is checked against the
+          block lists, keeps your cookies on the starting host only, never downgrades from HTTPS to HTTP, and
+          refuses public-to-local-network redirects.
+        </p>
+        <p>
+          <strong>Local network protection.</strong> Capsule blocks public websites from fetching resources,
+          images, or PDFs from addresses on your local network (such as your router or local devices) and
+          never exposes installed-app lookups to sites.
         </p>
         <p>
           <strong>Protected video and music.</strong> Some film and music services protect their streams
@@ -109,7 +118,7 @@
           publishes search suggestions (Wikipedia, Wiktionary and MDN do), Capsule sends what you have typed
           so far to that site, to show its suggestions. As with the search engine, the request carries your
           typing and nothing else: no cookies and no identifier. It is never sent from a private tab. The
-          site handles it under its own privacy policy. Turn it off in Settings › Privacy › Suggestions from
+          site handles it under its own privacy policy. Turn it off in Settings › Search › Suggestions from
           sites.
         </p>
 
@@ -180,6 +189,7 @@
           <li><strong>Links you open from other apps</strong> come to Capsule from that app, which already knows the link. When an app opens a link in a Capsule tab over itself (a Custom Tab), Capsule tells that app nothing about what you do there.</li>
           <li><strong>When you share a page or open a link in another app,</strong> it goes to the app you pick, because you asked.</li>
           <li><strong>Finding the app that owns a link.</strong> To show an installed app’s icon in the bar, name it in prompts before leaving Capsule, and offer “Open in [App]” in Page info and the link menu, Capsule asks Android which installed app handles the current address (using Android’s <code>QUERY_ALL_PACKAGES</code> permission, as other web browsers do). That lookup runs only on your phone, is never stored or sent anywhere, and is never exposed to websites.</li>
+          <li><strong>Installing an app you downloaded.</strong> When you download an app file (<code>.apk</code>) and tap Open, Capsule hands it to Android’s own installer (using Android’s <code>REQUEST_INSTALL_PACKAGES</code> permission, as other web browsers do). Capsule never installs, updates or removes apps itself: Android asks you to allow Capsule under “Install unknown apps” and to confirm each install.</li>
         </ul>
 
         <h2 id="sharing">Sharing</h2>
