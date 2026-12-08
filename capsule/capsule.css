@@ -153,6 +153,9 @@
   gap: var(--space-5);
   padding-block: var(--space-4);
 }
+/* The glows reach past the screen's edge on a phone. Body's overflow-x is handed to the
+   viewport, which a phone still lets you pan, so they're clipped here instead */
+main { overflow-x: clip; }
 .split-visual::before {
   content: "";
   position: absolute;
