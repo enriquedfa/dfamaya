@@ -55,9 +55,8 @@ Published at: <https://enriquedfa.github.io/dfamaya/>
 
 - `capsule/index.html` — landing page: blocking (before and after), Hide
   things, Mini Capsule, tabs and groups, Gemini Nano, Reader, three clips
-  (Peek, site search, open in the app), a gallery, privacy, a FAQ. The call to action is the alpha's
-  testers group (<https://groups.google.com/g/capsule-browser>) until Capsule
-  is public on Play
+  (Peek, site search, open in the app), a gallery, privacy, a FAQ. The call to action is the Play listing
+  (<https://play.google.com/store/apps/details?id=com.dfamaya.capsule>)
 - `capsule/capsule.css` — the page's look: Capsule's indigo (the app's
   palette, `brand/palette.json` in the app repo), the phone frame with a
   drawn status bar, and the sections it shares in shape with Seaglass's
