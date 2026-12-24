@@ -5,14 +5,14 @@
    tools/build_watchface.py, radii from tools/layout.py), drawn into the same
    450×450 canvas so the numbers read 1:1 against it:
 
-   - the minute ring out to the edge: minutes, or seconds in Outer ring and
-     Game time, every value k drawn at −6k° and the ring turned by value × 6°;
+   - the outer ring out to the edge: seconds in Outer ring (the default) and
+     Game time, minutes otherwise, every value k drawn at −6k° and the ring turned by value × 6°;
      the five the value is in lights up in the theme's ink
    - the hour plate: hour h at −30h°, turned by 30° once an hour, so the
      current hour sits under the marker; the sun/moon window rides at its 6
    - the kite at 12, which never moves
-   - the counter cards under the hour (seconds, or minutes while the ring has
-     the seconds), the centre gauge and the three arcs at 10, 2 and 6: steps
+   - the counter cards under the hour (minutes while the ring has the seconds,
+     seconds in Counter), the centre gauge and the three arcs at 10, 2 and 6: steps
      as a goal, the weather as a rating (a dot on its scale), the date
    - every step is the XML's ratchet: a 0.3 s cubic-bezier with overshoot.
      Game time's ring jumps five seconds at a time and rattles before it goes
@@ -44,8 +44,8 @@
   // The face's constants (tools/layout.py + tools/build_watchface.py)
   // ---------------------------------------------------------------------------
   const C = 225;
-  const RING_IN = 179, RING_OUT = 225;   // minute ring band
-  const MARKS_R = 194, RING_NUM = 28;    // minute numerals
+  const RING_IN = 179, RING_OUT = 225;   // outer ring band
+  const MARKS_R = 194, RING_NUM = 28;    // ring numerals
   const TICK_R = 217, TICK_LEN = 9;      // ticks along the edge
   const PLATE_R = 177;                   // hour plate
   const NUM_R = 149, WIN_R = 150;        // hour numerals, sun/moon window
@@ -81,6 +81,7 @@
 
   // Seconds (the XML's `rings` list, in the editor's order)
   const RINGS = { 0: "Counter", 1: "Outer ring", 3: "Game time", 2: "Hidden" };
+  const DEFAULT_RINGS = "1";  // the XML's defaultValue
 
   // Motion: the XML's Animations, as CSS transitions
   const RATCHET = "0.3s cubic-bezier(0.25, 1.8, 0.4, 1)";
@@ -441,9 +442,9 @@
   const page = document.querySelector("[data-tm-page]");
   const state = {
     live: true,
-    minutes: 0, // the time shown when not live, in minutes (fractional)
+    minutes: 0, // the time shown when not live, in minutes
     theme: faces[0].theme,
-    rings: "0",
+    rings: DEFAULT_RINGS,
     aod: false,
     cxAod: true,
     battery: 82,
@@ -459,8 +460,9 @@
     const now = new Date();
     if (state.live) return now;
     const d = new Date(now);
+    // The seconds keep running at a chosen time, so the ring still turns
     const mins = mod(state.minutes, 1440);
-    d.setHours(Math.floor(mins / 60), Math.floor(mins % 60), Math.floor((mins * 60) % 60), 0);
+    d.setHours(Math.floor(mins / 60), Math.floor(mins % 60), now.getSeconds(), 0);
     return d;
   }
 
@@ -476,11 +478,12 @@
     faces.forEach((f, i) => {
       // The home page's face keeps its own theme and the defaults
       const own = i > 0 || !page;
+      const rings = own ? DEFAULT_RINGS : state.rings;
       const r = f.face.render({
         date,
         seconds: date.getSeconds(),
         theme: own ? f.theme : state.theme,
-        rings: own ? "0" : state.rings,
+        rings,
         aod: own ? false : state.aod,
         cxAod: state.cxAod,
         battery: state.battery,
@@ -493,7 +496,7 @@
         const spoken = spokenTime(r.h, r.m);
         const label = state.aod && !own
           ? `Termina Discs in always-on mode at ${spoken}`
-          : `Termina Discs at ${spoken}: ${r.h12 || 12} on the plate and ${pad(r.m)} on the ring under the marker`;
+          : `Termina Discs at ${spoken}: ${r.h12 || 12} on the plate and ${pad(r.m)} on the ${rings === "1" || rings === "3" ? "cards" : "ring"} under the marker`;
         if (label !== f.label) f.watch.setAttribute("aria-label", (f.label = label));
       }
       if (i === 0) updatePage(r);
@@ -537,8 +540,8 @@
     setValue("rings", RINGS[state.rings] || "");
   }
 
-  // Playing an hour: a minute every quarter of a second, each one a click of
-  // the ring, and the plate steps when the hour comes round.
+  // Playing an hour: a minute every quarter of a second, each one a flip
+  // of the cards (a click of the ring in Counter), and the plate steps when the hour comes round.
   let playing = null;
   function stopPlay() {
     if (!playing) return;
@@ -653,7 +656,7 @@
   function tick() {
     clearTimeout(timer);
     if (document.hidden || !onScreen) return;
-    if (state.live) render();
+    render();
     timer = setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
   }
 

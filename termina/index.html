@@ -4,14 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Termina Discs · Nothing points, the discs turn</title>
-  <meta name="description" content="Termina Discs is a Wear OS watch face where nothing points: the minute ring and the hour plate turn beneath one fixed marker at 12. Thirteen themes, seconds on flip cards or on the ring, four complications and a low-power always-on mode. In closed alpha on Google Play, for Wear OS 6 and newer." />
+  <meta name="description" content="Termina Discs is a Wear OS watch face where nothing points: the outer ring and the hour plate turn beneath one fixed marker at 12. Thirteen themes, seconds on the ring or on flip cards, four complications and a low-power always-on mode. In closed alpha on Google Play, for Wear OS 6 and newer." />
   <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="img/icon-180.png" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Termina Discs · Nothing points, the discs turn" />
-  <meta property="og:description" content="A Wear OS watch face where the minute ring and the hour plate turn beneath one fixed marker." />
+  <meta property="og:description" content="A Wear OS watch face where the outer ring and the hour plate turn beneath one fixed marker." />
   <meta property="og:url" content="https://enriquedfa.github.io/dfamaya/termina/" />
   <meta property="og:image" content="https://enriquedfa.github.io/dfamaya/termina/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@600&display=swap" />
   <link rel="stylesheet" href="../style.css?v=8" />
   <link rel="stylesheet" href="termina.css?v=2" />
-  <script src="termina.js?v=2" defer></script>
+  <script src="termina.js?v=3" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -65,7 +65,7 @@
           </p>
           <h1 class="rise" style="--d:1">Nothing points. <span class="hl">The discs turn.</span></h1>
           <p class="lede rise" style="--d:2">
-            The minute ring and the hour plate turn beneath one fixed marker at 12. Read the time straight down from the top.
+            The outer ring and the hour plate turn beneath one fixed marker at 12. Read the time straight down from the top.
           </p>
           <div class="btn-row stack-sm rise" style="--d:3">
             <a class="btn btn-primary" href="https://groups.google.com/g/termina-watch" target="_blank" rel="noopener noreferrer">
@@ -119,7 +119,7 @@
             <div class="pg-group reveal">
               <div class="pg-group-head"><h3>Reading the time</h3></div>
               <p>
-                The hour and the five minutes under the marker light up. Every step clicks into place. Drag the slider, play an hour, or jump to a time:
+                The hour sits under the marker with the minutes on cards below it, and the seconds turn on the ring. Every step clicks into place. Drag the slider, play an hour, or jump to a time:
               </p>
               <div class="pg-moments">
                 <button type="button" class="btn btn-ghost btn-sm" data-tm-moment="+1h">On the hour</button>
@@ -152,14 +152,14 @@
             </div>
 
             <div class="pg-group reveal" role="radiogroup" aria-labelledby="g-rings">
-              <div class="pg-group-head"><h3 id="g-rings">Seconds</h3><span class="pg-val" data-tm-value="rings" aria-hidden="true">Counter</span></div>
+              <div class="pg-group-head"><h3 id="g-rings">Seconds</h3><span class="pg-val" data-tm-value="rings" aria-hidden="true">Outer ring</span></div>
               <p>
-                On flip cards under the hour, or on the ring, with the minutes moving to the cards.
-                <strong>Game time</strong> puts them on the ring too, but it rattles and jumps five seconds at a time, like a ratchet.
+                On the ring, with the minutes on flip cards under the hour, or the other way round.
+                <strong>Game time</strong> keeps them on the ring, but it rattles and jumps five seconds at a time, like a ratchet.
               </p>
               <div class="tm-picks">
-                <label class="tm-pick"><input type="radio" name="tm-rings" value="0" aria-label="Counter: seconds on cards under the hour" checked /><img src="img/opt_rings_counter.webp" alt="" width="80" height="80" loading="lazy" /><span>Counter</span></label>
-                <label class="tm-pick"><input type="radio" name="tm-rings" value="1" aria-label="Outer ring: seconds on the ring, minutes on the cards" /><img src="img/opt_rings_game.webp" alt="" width="80" height="80" loading="lazy" /><span>Outer ring</span></label>
+                <label class="tm-pick"><input type="radio" name="tm-rings" value="0" aria-label="Counter: seconds on cards under the hour, minutes on the ring" /><img src="img/opt_rings_counter.webp" alt="" width="80" height="80" loading="lazy" /><span>Counter</span></label>
+                <label class="tm-pick"><input type="radio" name="tm-rings" value="1" aria-label="Outer ring: seconds on the ring, minutes on the cards" checked /><img src="img/opt_rings_game.webp" alt="" width="80" height="80" loading="lazy" /><span>Outer ring</span></label>
                 <label class="tm-pick"><input type="radio" name="tm-rings" value="3" aria-label="Game time: the ring jumps five seconds at a time" /><img src="img/opt_rings_step.webp" alt="" width="80" height="80" loading="lazy" /><span>Game time</span></label>
                 <label class="tm-pick"><input type="radio" name="tm-rings" value="2" aria-label="Hidden: no seconds" /><img src="img/opt_rings_off.webp" alt="" width="80" height="80" loading="lazy" /><span>Hidden</span></label>
               </div>
@@ -198,9 +198,9 @@
           </p>
         </div>
         <div class="gallery tm-gallery" tabindex="0" aria-label="Screenshots">
-          <figure><img src="img/face_graphite.webp" alt="Termina Discs in Graphite at 10:08, with the seconds on two cards under the hour" width="454" height="454" loading="lazy" /><figcaption><strong>Graphite</strong>The default</figcaption></figure>
+          <figure><img src="img/face_graphite.webp" alt="Termina Discs in Graphite at 10:08, with the minutes on two cards under the hour and the seconds on the ring" width="454" height="454" loading="lazy" /><figcaption><strong>Graphite</strong>The default</figcaption></figure>
           <figure><img src="img/face_termina.webp" alt="Termina Discs in Termina, a teal plate inside a brown ring, at 10:08" width="454" height="454" loading="lazy" /><figcaption><strong>Termina</strong>Teal and brass</figcaption></figure>
-          <figure><img src="img/face_midnight.webp" alt="Termina Discs in Midnight at 21:40, with the moon in the window" width="454" height="454" loading="lazy" /><figcaption><strong>Midnight</strong>The moon in the window</figcaption></figure>
+          <figure><img src="img/face_midnight.webp" alt="Termina Discs in Midnight at 21:40, with the moon in the window and the seconds on the cards" width="454" height="454" loading="lazy" /><figcaption><strong>Midnight</strong>The moon in the window</figcaption></figure>
           <figure><img src="img/face_aod.webp" alt="Termina Discs in always-on mode: black, with the numerals and complications in dim lines" width="454" height="454" loading="lazy" /><figcaption><strong>Always-on</strong>Nearly black</figcaption></figure>
           <figure><img src="img/face_reef.webp" alt="Termina Discs in Reef, with the phone's battery as a gauge and the UV index as a dot on its scale" width="454" height="454" loading="lazy" /><figcaption><strong>Reef</strong>A gauge and a rating</figcaption></figure>
           <figure><img src="img/face_mask.webp" alt="Termina Discs in Mask, purple and red, with the seconds on the ring" width="454" height="454" loading="lazy" /><figcaption><strong>Mask</strong>Seconds on the ring</figcaption></figure>
@@ -228,7 +228,7 @@
             <span class="num" aria-hidden="true">30°</span>
             <h3>The plate steps once an hour</h3>
             <p>
-              So the current hour always sits right under the marker, while the ring turns with the minutes.
+              So the current hour always sits right under the marker, with the minutes on the cards below it, while the ring turns with the seconds.
             </p>
           </article>
           <article class="card pg-card reveal lift">

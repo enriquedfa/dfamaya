@@ -572,7 +572,8 @@ replica, Watch Face Format native), not how it's built: see
 `tools/layout.py`) into an SVG with the watch's 450×450 canvas, so the
 constants read 1:1 against the generator:
 
-- **The ring** (minutes, or seconds in Outer ring and Game time) has value k
+- **The ring** (seconds in Outer ring, the default, and Game time; minutes
+  otherwise) has value k
   drawn at −6k° and turns by value × 6°; **the plate** has hour h at −30h°
   and turns 30° once an hour, so the current hour sits under the kite. The
   five the ring's value is in, and the hour under the kite, light up in the
